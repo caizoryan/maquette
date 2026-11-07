@@ -1,0 +1,26 @@
+    .ds-tag {
+      display: inline-block;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .ds-tag--solid {
+      padding: 0.33em 0.48em 0.26em;
+      color: #fff;
+      background: var(--surface-ink);
+      font-family: var(--font-label);
+      font-size: 2.5em;
+      font-weight: 400;
+      letter-spacing: 0.045em;
+    }
+
+    .ds-tag--chip {
+      padding: 0.15em 0.24em;
+      color: var(--muted-ink);
+      background: rgba(255, 255, 255, 0.74);
+      font-family: var(--font-mono);
+      font-size: clamp(0.7rem, 1.1vw, 1.05rem);
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }

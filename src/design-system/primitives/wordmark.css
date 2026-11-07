@@ -1,0 +1,33 @@
+    .ds-wordmark {
+      display: inline-block;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 3.25rem;
+      font-weight: 450;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+      line-height: 0.95;
+    }
+
+    .ds-wordmark--sm {
+      font-size: 1.45rem;
+      font-weight: 500;
+    }
+
+    .ds-monogram {
+      display: inline-block;
+      flex: none;
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+
+    .ds-monogram-top { fill: #f3ebe0; }
+    .ds-monogram-left { fill: #cdb89c; }
+    .ds-monogram-right { fill: var(--muted-ink); }
+
+    .ds-monogram-outline {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 3.6;
+      stroke-linejoin: round;
+    }

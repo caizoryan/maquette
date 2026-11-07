@@ -1,0 +1,28 @@
+    .ds-layer-icon {
+      display: inline-block;
+      flex: none;
+      width: 1.5rem;
+      height: 1.5rem;
+      /* Faces fill by class; the outlines are strokes only. */
+      fill: none;
+    }
+
+    /* The site's greens, browns and pinks, lightest to darkest. */
+    .ds-layer-icon .fill-green { fill: var(--green); }
+    .ds-layer-icon .fill-green-deep { fill: var(--green-deep); }
+    .ds-layer-icon .fill-green-dark { fill: #6fae4f; }
+
+    .ds-layer-icon .fill-pink-light { fill: #fbeff9; }
+    .ds-layer-icon .fill-pink { fill: #f3d6ec; }
+    .ds-layer-icon .fill-pink-deep { fill: #ddb3d2; }
+
+    .ds-layer-icon .fill-white { fill: var(--paper); }
+    .ds-layer-icon .fill-brown-paper { fill: #f3ebe0; }
+    .ds-layer-icon .fill-brown-light { fill: #cdb89c; }
+    .ds-layer-icon .fill-brown { fill: var(--muted-ink); }
+    .ds-layer-icon .fill-brown-dark { fill: #7a6450; }
+    .ds-layer-icon .fill-ink { fill: var(--ink); }
+    .ds-layer-icon .fill-ink-deep { fill: var(--ink-deep); }
+
+    .ds-layer-icon .stroke-ink { stroke: var(--ink); }
+    .ds-layer-icon .stroke-ink-deep { stroke: var(--ink-deep); }

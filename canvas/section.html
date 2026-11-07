@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Resolve every path from the site root, so sections load their assets as they do on the page. -->
+  <base href="../">
+  <title>Maquette · Section frame</title>
+  <link rel="stylesheet" href="./src/design-system/design-system.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./src/sections/sections.css">
+  <style>
+    html { scrollbar-width: none; }
+    html::-webkit-scrollbar { display: none; }
+    .section-surface {
+      background-color: #fff;
+      background-image:
+        linear-gradient(to right, var(--grid-strong) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-strong) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 35px 35px;
+    }
+  </style>
+  <script>
+    // Page-section frames are stills: report reduced motion so every reveal lands at its
+    // end state. Design-system sections (?section=) keep their motion.
+    if (new URLSearchParams(location.search).has('id')) window.matchMedia = ((matchMedia) => (query) => (query.includes('prefers-reduced-motion')
+      ? { matches: true, media: query, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }
+      : matchMedia.call(window, query)))(window.matchMedia);
+  </script>
+</head>
+<body>
+  <main class="landing" id="landing" aria-label="Maquette section"></main>
+  <script type="module" src="./canvas/section.js"></script>
+</body>
+</html>

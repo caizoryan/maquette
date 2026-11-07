@@ -1,0 +1,145 @@
+    /* Layout slots ignore the pointer; the sections take it back. */
+    .layout-slot > .ds-page-section {
+      pointer-events: auto;
+    }
+
+    /* The hero's panel column, as a paper backdrop from the hero to the foot of the page.
+       It and the hero keep a wider right margin, so the two columns line up. */
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      padding: 0 4.5% 0 1.8%;
+      pointer-events: none;
+    }
+
+    @media (max-width: 700px) {
+      .hero-backdrop {
+        display: none;
+      }
+    }
+
+    /* The hero fills the first screen bar a strip at the bottom, where only the green band's
+       Maquette wordmark shows before any scroll. The orbit gives up height to make room. */
+    .layout-slot > .ds-page-section--hero {
+      height: calc(100vh - 6rem);
+      min-height: 36rem;
+      padding-right: 4.5%;
+    }
+
+    .layout-slot .ds-hero-model {
+      min-height: 0;
+    }
+
+    .layout-slot .ds-hero-orbit {
+      min-height: 12rem;
+    }
+
+    /* The band meets the hero, with its wordmark near the top edge as on the previous page. */
+    .layout-slot > .ds-page-section--statement {
+      padding-top: 0;
+    }
+
+    .layout-slot .ds-page-section--statement .ds-band {
+      padding-top: clamp(1rem, 2.8vh, 1.6rem);
+    }
+
+    /* Past the first bit of scroll the wordmark asks "Why Maquette?": the name slides right
+       by the width of "Why" (--why-shift, measured in page-sections.js) as the words fade in. */
+    .layout-slot .ds-page-section--statement .ds-wordmark {
+      position: relative;
+    }
+
+    .why-lead,
+    .why-name,
+    .why-mark {
+      display: inline-block;
+      transition: transform 600ms var(--ease-out), opacity 300ms var(--ease-out);
+    }
+
+    .why-lead {
+      position: absolute;
+      left: 0;
+      opacity: 0;
+      transform: translate3d(-0.3em, 0, 0);
+    }
+
+    .why-mark {
+      opacity: 0;
+    }
+
+    .is-asking .why-lead,
+    .is-asking .why-mark {
+      opacity: 1;
+      transition-delay: 0ms, 160ms;
+    }
+
+    .is-asking .why-lead {
+      transform: none;
+    }
+
+    .is-asking .why-name,
+    .is-asking .why-mark {
+      transform: translate3d(var(--why-shift, 0), 0, 0);
+    }
+
+    /* Its text starts past that strip, so only the wordmark is on the first screen. */
+    .layout-slot .ds-page-section--statement .ds-band > .ds-text {
+      margin-top: 3rem;
+    }
+
+    /* The hero's model side is the three.js canvas behind it. */
+    .layout-slot .ds-hero-model {
+      pointer-events: none;
+    }
+
+    /* Where the intro reveal starts (page-sections.js runs it once the intro video has played). */
+    .hero-backdrop .ds-panel,
+    .layout-slot .ds-hero-orbit,
+    .layout-slot .ds-hero-title,
+    .layout-slot .ds-hero-byline,
+    .layout-slot .ds-page-section--statement .ds-band,
+    .layout-slot .ds-page-section--statement .ds-wordmark,
+    .layout-slot .ds-page-section--statement .ds-band > .ds-text,
+    .layout-slot > .ds-page-section--api {
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .hero-backdrop .ds-panel {
+      transform: translate3d(0, -100vh, 0);
+    }
+
+    .layout-slot .ds-hero-orbit {
+      transform: translate3d(0, 1.75rem, 0) scale(0.94);
+    }
+
+    .layout-slot .ds-hero-title,
+    .layout-slot .ds-hero-byline {
+      transform: translate3d(0, 1.5rem, 0);
+    }
+
+    .layout-slot .ds-page-section--statement .ds-band {
+      transform: translate3d(0, 110%, 0);
+    }
+
+    @media (max-width: 700px) {
+      .layout-slot > .ds-page-section--hero {
+        height: auto;
+        min-height: calc(100svh - 6rem);
+        justify-content: center;
+        padding: 1.5rem 0;
+      }
+
+      .layout-slot .ds-hero-model {
+        display: none;
+      }
+    }
+
+    /* A layer drawing holding the mini model: paper under the line drawing, no label. */
+    .ds-layer-card-drawing.has-viewer {
+      position: relative;
+      color: transparent;
+      background: var(--surface-paper);
+    }

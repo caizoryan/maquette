@@ -1,0 +1,43 @@
+    .ds-button {
+      display: inline-block;
+      width: fit-content;
+      padding: 0.36rem 0.78rem;
+      border: 1px solid var(--border-color);
+      border-radius: 0;
+      font: inherit;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.2;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .ds-button--secondary {
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .ds-button--primary {
+      border-color: var(--ink);
+      color: #fff;
+      background: var(--surface-ink);
+    }
+
+    .ds-button--secondary:hover:not(:disabled),
+    .ds-button--secondary:focus-visible {
+      background: var(--surface-green);
+    }
+
+    .ds-button--primary:hover:not(:disabled),
+    .ds-button--primary:focus-visible {
+      border-color: var(--ink-deep);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .ds-button:disabled {
+      cursor: not-allowed;
+    }

@@ -1,0 +1,14 @@
+    .ds-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 3rem;
+      padding: 1rem;
+      color: var(--placeholder-ink);
+      background: var(--placeholder);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }

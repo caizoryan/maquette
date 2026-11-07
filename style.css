@@ -1,0 +1,133 @@
+    * {
+      box-sizing: border-box;
+    }
+
+    canvas {
+        opacity: 1;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-width: 320px;
+      height: 100%;
+      margin: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      height: auto;
+      min-height: 100%;
+      overflow-y: visible;
+      isolation: isolate;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    /* The full window width, under the scrollbar too (body clips the overflow), as the
+       absolutely positioned layers were before. */
+    .landing {
+      position: relative;
+      width: 100vw;
+      overflow: visible;
+      background: var(--paper);
+      isolation: isolate;
+    }
+
+    /* Layering inside .landing, back to front: the page background (-3), things under the
+       model (-2), the three.js canvas (-1, three.css), then the page in normal flow. */
+    .page-background {
+      position: relative;
+      z-index: -3;
+      pointer-events: none;
+    }
+
+    .under-model {
+      position: relative;
+      z-index: -2;
+    }
+
+    .grid-panel,
+    .top-paper {
+      will-change: transform, opacity;
+    }
+
+    .top-paper {
+      box-shadow: 2px 2px 0px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .grid-panel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      opacity: 0;
+      transform: translate3d(-1.5rem, 1.25rem, 0) scale(1.035);
+      transform-origin: left top;
+      background-color: #fff;
+      background-image:
+        linear-gradient(to right, var(--grid-strong) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-strong) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 35px 35px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .top-paper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 250px;
+      opacity: 0;
+      transform: translate3d(0, -100%, 0);
+      background: #fff;
+      border-bottom: 2px solid var(--ink);
+      pointer-events: none;
+    }
+
+    .layout-slot {
+      position: relative;
+      pointer-events: none;
+    }
+
+    /* The source texture is deliberately the final compositing layer. */
+    .texture-overlay {
+      position: fixed;
+
+      top: 50%;
+      left: 40%;
+      display: block;
+      width: 160vh;
+      height: 100vw;
+      max-width: none;
+      object-fit: cover;
+      opacity: 0.38;
+      transform: translate3d(-50%, -50%, 0) rotate(90deg);
+      transform-origin: center center;
+      mix-blend-mode: hard-light;
+      pointer-events: none;
+      user-select: none;
+    }
+
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+      }
+    }

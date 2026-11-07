@@ -1,0 +1,161 @@
+    .ds-comparison {
+      --comparison-hairline: rgba(92, 72, 54, 0.22);
+      --comparison-hairline-on-green: rgba(92, 72, 54, 0.14);
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-sans);
+    }
+
+    .ds-comparison-grid {
+      position: relative;
+      display: grid;
+      background: #fff;
+    }
+
+    .ds-comparison-cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 3.4rem;
+      padding: 0.6rem 1.1rem;
+    }
+
+    .ds-comparison-cell[data-row='head'] {
+      align-items: flex-start;
+      min-height: 7.5rem;
+      padding-top: 1.35rem;
+    }
+
+    .ds-comparison-label-text {
+      font-size: 1.05rem;
+    }
+
+    .ds-comparison-cell sup {
+      margin-left: 0.15em;
+      color: var(--muted-ink);
+      font-size: 0.7em;
+    }
+
+    .ds-comparison-notes ol {
+      margin: 1rem 0 0;
+      padding-left: 1.2rem;
+      color: var(--muted-ink);
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    /* Variant: 'sheet' — no outer frame. Outer edges are 2px panels (the green block,
+       the label box) or nothing; only interior lines are 1px. */
+
+    .ds-comparison--sheet .ds-comparison-grid {
+      background: transparent;
+    }
+
+    .ds-comparison--sheet .ds-comparison-block {
+      background: var(--surface-green);
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: var(--shadow-panel);
+    }
+
+    /* Variant: 'raised' — the highlighted column is a green panel lifted off the rows,
+       the same surface as the tool and feature cards. */
+
+    .ds-comparison--raised .ds-comparison-grid {
+      background: transparent;
+    }
+
+    .ds-comparison--raised .ds-comparison-block {
+      margin: -0.75rem 0;
+      background: var(--surface-green);
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: var(--shadow-panel);
+    }
+
+    .ds-comparison--raised .ds-comparison-notes ol {
+      margin-top: 2rem;
+    }
+
+    .ds-comparison--raised .ds-comparison-cell[data-row='head'] {
+      align-items: flex-end;
+      min-height: 5rem;
+      padding-top: 0.6rem;
+      padding-bottom: 0.9rem;
+    }
+
+    .ds-comparison--raised .ds-comparison-cell[data-column='other'] .ds-text {
+      color: var(--muted-ink);
+    }
+
+    .ds-comparison--raised .ds-comparison-cell[data-column='highlight'] .ds-text {
+      font-weight: 600;
+    }
+
+    /* Labels: 'box' */
+
+    .ds-comparison-labels {
+      margin: 0 1rem 1rem;
+      background: #fff;
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: var(--shadow-panel);
+    }
+
+    .ds-comparison[data-labels='box'] .ds-comparison-cell[data-column='label'] {
+      padding-left: 2rem;
+    }
+
+    /* Labels: 'green' and 'plain' use the mono caps of the orbiting layer names. */
+
+    .ds-comparison:not([data-labels='box']) .ds-comparison-label-text {
+      color: var(--muted-ink);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    /* With no box to frame, the header only needs to hold the names. */
+    .ds-comparison--sheet:not([data-labels='box']) .ds-comparison-cell[data-row='head'] {
+      align-items: flex-end;
+      min-height: 5rem;
+      padding-bottom: 0.9rem;
+    }
+
+    .ds-comparison[data-labels='green'] .ds-comparison-label-text {
+      color: var(--ink);
+    }
+
+    /* Rules */
+
+    .ds-comparison[data-rules='grid'] .ds-comparison-cell[data-row='body'],
+    .ds-comparison[data-rules='rows'] .ds-comparison-cell[data-row='body'] {
+      border-top: 1px solid var(--comparison-hairline);
+    }
+
+    .ds-comparison[data-rules='grid'] .ds-comparison-cell[data-row='body'][data-column='highlight'],
+    .ds-comparison[data-rules='rows'] .ds-comparison-cell[data-row='body'][data-column='highlight'] {
+      border-top-color: var(--comparison-hairline-on-green);
+    }
+
+    .ds-comparison[data-rules='grid'] .ds-comparison-cell[data-column='other'],
+    .ds-comparison[data-rules='grid'] .ds-comparison-spacer {
+      border-left: 1px solid var(--comparison-hairline);
+    }
+
+    .ds-comparison[data-rules='columns'] .ds-comparison-cell[data-column='other'],
+    .ds-comparison[data-rules='columns'] .ds-comparison-spacer {
+      border-left: 1px solid var(--comparison-hairline);
+    }
+
+    .ds-comparison[data-rules='columns'] .ds-comparison-cell[data-row='body'] {
+      min-height: 3.8rem;
+    }
+
+    .ds-comparison[data-rules='ink'] .ds-comparison-cell[data-row='body'] {
+      border-top: 1px solid var(--border-color);
+    }
+
+    .ds-comparison--sheet .ds-comparison-cell[data-column='other'][data-first-other],
+    .ds-comparison--sheet .ds-comparison-spacer[data-first-other] {
+      border-left: 0;
+    }

@@ -1,0 +1,34 @@
+    :root {
+      --paper: #ffffff;
+      --ink: #5a4635;
+      --ink-deep: #3d2f23;
+      --muted-ink: #a38d72;
+      --grid: rgba(161, 181, 169, 0.42);
+      --grid-strong:  rgba(127, 132, 129, 0.04);
+      --rule: rgba(92, 72, 54, 0.76);
+      --green: #baff90;
+      --green-deep: #99d973;
+      --green-band-height: max(33vh, 21rem);
+
+      --cluster-line: #a78d6f;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+      /* Surfaces */
+      --surface-paper: rgba(255, 255, 255, 0.97);
+      --surface-green: #D7FFD7;
+      --surface-ink: var(--ink);
+      --placeholder: #e4e2df;
+      --placeholder-ink: #8f8a84;
+
+      /* Edges */
+      --border-width: 2px;
+      --border-color: var(--rule);
+      --shadow-panel: 2px 2px 0px 4px rgba(0, 0, 0, 0.05);
+
+      /* Type */
+      --font-sans: "OT Tonal Unlicensed Trial", "Arial Narrow", "Avenir Next Condensed", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: 'PT Mono', monospace;
+      --font-typewriter: "Executive", var(--font-sans);
+      --font-label: Arial, Helvetica, sans-serif;
+    }

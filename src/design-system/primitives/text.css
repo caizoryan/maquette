@@ -1,0 +1,66 @@
+    .ds-display,
+    .ds-heading,
+    .ds-text,
+    .ds-byline {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-sans);
+    }
+
+    .ds-display {
+      max-width: 22ch;
+      font-size: 3.2em;
+      font-weight: 500;
+      letter-spacing: 0.045em;
+      line-height: 1.01;
+      text-transform: uppercase;
+    }
+
+    .ds-heading--section {
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-weight: 500;
+      line-height: 1.2;
+      margin-top: 0.5em;
+    }
+
+    .ds-heading--card {
+      font-size: clamp(1.15rem, 2.7vw, 1.5rem);
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .ds-heading--feature {
+      font-size: 2rem;
+      font-weight: 400;
+    }
+
+    .ds-heading--subhead {
+      font-size: clamp(1.2rem, 3vw, 1.55rem);
+      font-weight: 400;
+    }
+
+    .ds-text--body {
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.45;
+    }
+
+    .ds-text--lead {
+      font-size: clamp(1.1rem, 2.8vw, 1.45rem);
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .ds-text--headline {
+      font-size: 2.4em;
+      font-weight: 400;
+      letter-spacing: 0.015em;
+      line-height: 1.35;
+      text-transform: capitalize;
+    }
+
+    .ds-byline {
+      font-family: var(--font-typewriter);
+      font-size: 1.4em;
+      opacity: .7;
+    }

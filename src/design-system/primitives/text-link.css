@@ -1,0 +1,19 @@
+    .ds-text-link {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.35em;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      text-decoration: underline;
+      text-decoration-color: var(--border-color);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+
+    .ds-text-link:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    .ds-text-link-arrow {
+      text-decoration: none;
+    }
