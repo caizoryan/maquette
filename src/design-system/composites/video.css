@@ -1,0 +1,158 @@
+/* Media frame shared by Video and CoverageMap. */
+.ds-media {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  border: var(--border-width) solid var(--rule);
+  background: var(--placeholder);
+  box-shadow: var(--shadow-panel);
+}
+
+.ds-media > img,
+.ds-media > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Video player */
+.ds-video video {
+  object-fit: cover;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.ds-video-start {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border: var(--border-width) solid var(--ink);
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: var(--shadow-panel);
+  cursor: pointer;
+}
+
+.ds-video-start:hover,
+.ds-video-start:focus-visible {
+  border-color: var(--ink);
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.ds-video-start:hover .ds-video-icon,
+.ds-video-start:focus-visible .ds-video-icon {
+  filter: brightness(0) invert(1);
+}
+
+.ds-video-start[hidden] {
+  display: none;
+}
+
+.ds-video-controls {
+  position: absolute;
+  inset: auto var(--space-s) var(--space-s);
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-xs) var(--space-s);
+  border: var(--border-width) solid var(--ink);
+  color: var(--paper);
+  background: var(--ink);
+  box-shadow: var(--shadow-panel);
+  font-family: var(--font-mono);
+  font-size: var(--size-small);
+  transition: opacity 0.3s;
+}
+
+.ds-video-controls[hidden] {
+  display: none;
+}
+
+.ds-video-controls--playing {
+  opacity: 0;
+}
+
+.ds-video:hover .ds-video-controls,
+.ds-video-controls:focus-within {
+  opacity: 1;
+}
+
+.ds-video-controls button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.ds-video-icon {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.ds-video-controls .ds-video-icon,
+.ds-video-icon--light {
+  filter: brightness(0) invert(1);
+}
+
+.ds-video-time {
+  white-space: nowrap;
+}
+
+.ds-video-timeline {
+  flex: 1;
+  min-width: 0;
+  height: 1.5rem;
+  margin: 0;
+  appearance: none;
+  background:
+    linear-gradient(var(--paper), var(--paper)) left center / var(--filled, 0%) var(--border-width) no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.28)) left center / 100% var(--border-width) no-repeat;
+  cursor: pointer;
+}
+
+.ds-video-volume {
+  flex: 0 0 5rem;
+}
+
+.ds-video-timeline::-webkit-slider-thumb {
+  width: 0.875rem;
+  height: 0.875rem;
+  appearance: none;
+  background: var(--paper);
+}
+
+.ds-video-timeline::-moz-range-thumb {
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+}
+
+.ds-video--full {
+  aspect-ratio: auto !important;
+  border: 0;
+}
+
+.ds-video--full video {
+  object-fit: contain;
+  background: var(--ink);
+}
+
+@media (max-width: 700px) {
+  .ds-video-controls {
+    inset: auto var(--space-xs) var(--space-xs);
+    gap: var(--space-xs);
+  }
+}

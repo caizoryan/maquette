@@ -5,7 +5,7 @@ import { createState } from '../src/state.js';
 import { initWindow } from '../src/window.js';
 import { dom } from '../src/libs/dom.js';
 
-// Renders one section on its own, without the three.js scene.
+// Renders one section on its own.
 //   ?id=<component id>&scroll=<vh>  a section of the current page, through the page layout
 //   ?section=<id>                   a design-system section, in normal flow on the page grid
 const params = new URLSearchParams(window.location.search);
@@ -18,7 +18,7 @@ if (params.has('section')) {
 } else {
   const id = params.get('id');
   const scrollVh = Number(params.get('scroll')) || 0;
-  const component = components.find((entry) => entry.id === id && entry.id !== 'three');
+  const component = components.find((entry) => entry.id === id);
 
   if (!component) {
     root.textContent = `No section "${id}".`;
@@ -26,8 +26,6 @@ if (params.has('section')) {
     const state = createState();
     initWindow(state);
     Layout(state, [component]).mount(root);
-    // The scene normally starts the intro once it loads; there is no scene here.
-    state.landingIntroStarted.next(true);
     requestAnimationFrame(() => window.scrollTo(0, (scrollVh / 100) * window.innerHeight));
   }
 }

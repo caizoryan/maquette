@@ -5,10 +5,9 @@ import { TextLink } from '../primitives/text-link.js';
 import { Heading, Text } from '../primitives/text.js';
 import { CodeGroup } from './code-group.js';
 
-// One API layer: its drawing, what it is, a docs link, and a sample request and response.
+// One API layer: its 3D model container, what it is, a docs link, and a sample request/response.
 export function LayerCard({ layer, className } = {}) {
   const drawing = Placeholder({ label: `Drawing: ${layer.drawing}`, className: 'ds-layer-card-drawing' });
-  // The page's layer viewer loads this layer's model into the drawing.
   drawing.dataset.layer = layer.id;
   return Panel({
     tag: 'article',
@@ -22,6 +21,7 @@ export function LayerCard({ layer, className } = {}) {
         TextLink(layer.docs),
         CodeGroup({
           label: `${layer.title} details`,
+          modelView: true,
           views: [
             { label: 'Request', ...layer.request },
             { label: 'Response', ...layer.response },

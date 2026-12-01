@@ -11,3 +11,5 @@
 @import url('./primitives/wordmark.css');
 @import url('./composites/composites.css');
 @import url('./composites/comparison-table.css');
+@import url('./composites/video.css');
+@import url('./composites/coverage-map.css');

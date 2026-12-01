@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 24 26" fill="none">
+  <path
+    d="M7.5 2 H11.5 V9 H15 V10 H18.5 V11.5 H21.5 V18.5 L19.5 23.5 H7.5 L2.5 15.5 L4.8 12.8 L7.5 15 V2 Z"
+    fill="#ffffff"
+    stroke="#5a4635"
+    stroke-width="1.75"
+    stroke-linejoin="miter"
+    stroke-miterlimit="10"
+  />
+  <path
+    d="M11.5 9 V14 M15 10 V14.5 M18.5 11.5 V15"
+    stroke="#5a4635"
+    stroke-width="1.5"
+    stroke-linecap="square"
+  />
+</svg>

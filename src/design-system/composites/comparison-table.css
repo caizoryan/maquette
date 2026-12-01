@@ -1,161 +1,119 @@
-    .ds-comparison {
-      --comparison-hairline: rgba(92, 72, 54, 0.22);
-      --comparison-hairline-on-green: rgba(92, 72, 54, 0.14);
-      margin: 0;
-      color: var(--ink);
-      font-family: var(--font-sans);
-    }
+/* Comparison table ported from Modeletto: grid-backed <table> with raised green card on column 2
+   on desktop, transposing to products-as-rows below 1200px. */
+.ds-comparison {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--space-m) var(--pad-x);
+}
 
-    .ds-comparison-grid {
-      position: relative;
-      display: grid;
-      background: #fff;
-    }
+.ds-comparison-scroll {
+  overflow-x: auto;
+}
 
-    .ds-comparison-cell {
-      position: relative;
-      display: flex;
-      align-items: center;
-      min-height: 3.4rem;
-      padding: 0.6rem 1.1rem;
-    }
+.ds-comparison table {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.8fr) repeat(var(--columns), minmax(9rem, 1fr));
+  grid-template-rows: repeat(var(--rows), auto);
+  position: relative;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--size-small);
+}
 
-    .ds-comparison-cell[data-row='head'] {
-      align-items: flex-start;
-      min-height: 7.5rem;
-      padding-top: 1.35rem;
-    }
+.ds-comparison thead,
+.ds-comparison tbody,
+.ds-comparison tr {
+  display: contents;
+}
 
-    .ds-comparison-label-text {
-      font-size: 1.05rem;
-    }
+/* Raised green card behind the first product column (column 2). */
+.ds-comparison table::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  grid-column: 2 / 3;
+  grid-row: 1 / -1;
+  border: var(--border-width) solid var(--rule);
+  background: var(--green);
+  box-shadow: var(--shadow-panel);
+}
 
-    .ds-comparison-cell sup {
-      margin-left: 0.15em;
-      color: var(--muted-ink);
-      font-size: 0.7em;
-    }
+.ds-comparison th,
+.ds-comparison td {
+  position: relative;
+  font-variant-numeric: tabular-nums;
+  padding: var(--space-s);
+  font-weight: 400;
+  text-align: left;
+}
 
-    .ds-comparison-notes ol {
-      margin: 1rem 0 0;
-      padding-left: 1.2rem;
-      color: var(--muted-ink);
-      font-size: 0.85rem;
-      line-height: 1.45;
-    }
+.ds-comparison thead th {
+  padding-top: var(--space-m);
+  padding-bottom: var(--space-l);
+  font-size: var(--size-text);
+  font-weight: 600;
+  line-height: 1.1;
+}
 
-    /* Variant: 'sheet' — no outer frame. Outer edges are 2px panels (the green block,
-       the label box) or nothing; only interior lines are 1px. */
+.ds-comparison tbody > tr > * {
+  border-top: 1px solid var(--hairline);
+}
 
-    .ds-comparison--sheet .ds-comparison-grid {
-      background: transparent;
-    }
+.ds-comparison sup {
+  margin-left: 0.15em;
+  color: var(--muted-ink);
+  font-size: 0.65em;
+}
 
-    .ds-comparison--sheet .ds-comparison-block {
-      background: var(--surface-green);
-      border: var(--border-width) solid var(--border-color);
-      box-shadow: var(--shadow-panel);
-    }
+.ds-comparison-notes {
+  margin: var(--space-m) 0 0;
+  padding-left: 1.2em;
+  color: var(--muted-ink);
+  font-size: 1rem;
+  line-height: 1.45;
+}
 
-    /* Variant: 'raised' — the highlighted column is a green panel lifted off the rows,
-       the same surface as the tool and feature cards. */
+/* Narrower than 1200px: transpose table (products down, criteria across). */
+@media (max-width: 1199px) {
+  .ds-comparison table {
+    grid-auto-flow: column;
+    grid-template-columns: max-content repeat(calc(var(--rows) - 1), minmax(max-content, 1fr));
+    grid-template-rows: repeat(calc(var(--columns) + 1), auto);
+  }
 
-    .ds-comparison--raised .ds-comparison-grid {
-      background: transparent;
-    }
+  .ds-comparison table::before {
+    grid-column: 1 / -1;
+    grid-row: 2 / 3;
+  }
 
-    .ds-comparison--raised .ds-comparison-block {
-      margin: -0.75rem 0;
-      background: var(--surface-green);
-      border: var(--border-width) solid var(--border-color);
-      box-shadow: var(--shadow-panel);
-    }
+  .ds-comparison th,
+  .ds-comparison td,
+  .ds-comparison thead th {
+    padding: var(--space-s);
+    font-size: var(--size-small);
+    white-space: nowrap;
+  }
 
-    .ds-comparison--raised .ds-comparison-notes ol {
-      margin-top: 2rem;
-    }
+  .ds-comparison tbody > tr > * {
+    border-top: 0;
+    text-align: right;
+  }
 
-    .ds-comparison--raised .ds-comparison-cell[data-row='head'] {
-      align-items: flex-end;
-      min-height: 5rem;
-      padding-top: 0.6rem;
-      padding-bottom: 0.9rem;
-    }
+  .ds-comparison tr > :nth-child(n + 3) {
+    border-top: 1px solid var(--hairline);
+  }
+}
 
-    .ds-comparison--raised .ds-comparison-cell[data-column='other'] .ds-text {
-      color: var(--muted-ink);
-    }
+@media (max-width: 700px) {
+  .ds-comparison {
+    padding-inline: var(--space-s);
+  }
 
-    .ds-comparison--raised .ds-comparison-cell[data-column='highlight'] .ds-text {
-      font-weight: 600;
-    }
-
-    /* Labels: 'box' */
-
-    .ds-comparison-labels {
-      margin: 0 1rem 1rem;
-      background: #fff;
-      border: var(--border-width) solid var(--border-color);
-      box-shadow: var(--shadow-panel);
-    }
-
-    .ds-comparison[data-labels='box'] .ds-comparison-cell[data-column='label'] {
-      padding-left: 2rem;
-    }
-
-    /* Labels: 'green' and 'plain' use the mono caps of the orbiting layer names. */
-
-    .ds-comparison:not([data-labels='box']) .ds-comparison-label-text {
-      color: var(--muted-ink);
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-    }
-
-    /* With no box to frame, the header only needs to hold the names. */
-    .ds-comparison--sheet:not([data-labels='box']) .ds-comparison-cell[data-row='head'] {
-      align-items: flex-end;
-      min-height: 5rem;
-      padding-bottom: 0.9rem;
-    }
-
-    .ds-comparison[data-labels='green'] .ds-comparison-label-text {
-      color: var(--ink);
-    }
-
-    /* Rules */
-
-    .ds-comparison[data-rules='grid'] .ds-comparison-cell[data-row='body'],
-    .ds-comparison[data-rules='rows'] .ds-comparison-cell[data-row='body'] {
-      border-top: 1px solid var(--comparison-hairline);
-    }
-
-    .ds-comparison[data-rules='grid'] .ds-comparison-cell[data-row='body'][data-column='highlight'],
-    .ds-comparison[data-rules='rows'] .ds-comparison-cell[data-row='body'][data-column='highlight'] {
-      border-top-color: var(--comparison-hairline-on-green);
-    }
-
-    .ds-comparison[data-rules='grid'] .ds-comparison-cell[data-column='other'],
-    .ds-comparison[data-rules='grid'] .ds-comparison-spacer {
-      border-left: 1px solid var(--comparison-hairline);
-    }
-
-    .ds-comparison[data-rules='columns'] .ds-comparison-cell[data-column='other'],
-    .ds-comparison[data-rules='columns'] .ds-comparison-spacer {
-      border-left: 1px solid var(--comparison-hairline);
-    }
-
-    .ds-comparison[data-rules='columns'] .ds-comparison-cell[data-row='body'] {
-      min-height: 3.8rem;
-    }
-
-    .ds-comparison[data-rules='ink'] .ds-comparison-cell[data-row='body'] {
-      border-top: 1px solid var(--border-color);
-    }
-
-    .ds-comparison--sheet .ds-comparison-cell[data-column='other'][data-first-other],
-    .ds-comparison--sheet .ds-comparison-spacer[data-first-other] {
-      border-left: 0;
-    }
+  .ds-comparison th,
+  .ds-comparison td,
+  .ds-comparison thead th {
+    padding-inline: 0.25rem;
+    font-size: clamp(1rem, 4.4vw, var(--size-small));
+  }
+}

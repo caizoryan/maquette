@@ -6,8 +6,8 @@ export function TextLink({ label, href = '#', arrow = true, external = false, cl
   return withClasses(dom(
     'a.ds-text-link',
     { href, target: external ? '_blank' : undefined, rel: external ? 'noreferrer' : undefined },
+    arrow ? dom('span.ds-text-link-arrow', { 'aria-hidden': 'true' }, external ? '↗\u00A0' : '→\u00A0') : undefined,
     label,
-    arrow ? dom('span.ds-text-link-arrow', { 'aria-hidden': 'true' }, external ? '↗' : '→') : undefined,
   ), className);
 }
 

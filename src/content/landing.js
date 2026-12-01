@@ -11,15 +11,9 @@ export const header = {
 };
 
 export const hero = {
-  // One entry per line; { mark } is set on an ink block, { underline } is underlined.
-  title: [
-    ['Any site in the world ', { mark: 'in 3D' }],
-    ['in your project.'],
-    [{ underline: 'From official sources.' }],
-  ],
-  text: 'As an API for your tools, or a plugin for Rhino.',
-  action: { label: 'Try the API', href: '#layers' },
-  orbit: ['terrain', 'roads', 'rails', 'trees', 'buildings'],
+  title: 'Any site in the world in 3D',
+  text: 'Site models built from official, licensed data.',
+  action: { label: 'Get early access', href: '#start' },
 };
 
 export const statement = {
@@ -35,6 +29,7 @@ export const api = {
     quote: "We built Maquette's API into our shadow study plugin for Rhino and Revit. Our users now get the real buildings, trees and terrain around their site with the study itself, instead of spending days modelling context first.",
     name: 'Alex Reiner',
     role: 'Founder, Aperture Tools',
+    photo: './assets/people/alex-reiner.webp',
   },
 };
 
@@ -44,9 +39,10 @@ export const rhino = {
   links: [{ label: 'Download for Rhino 8', href: '#download' }],
   video: 'Video: building a site in Rhino, from outline to model',
   testimonial: {
-    quote: 'What used to take our team a week now takes minutes, and the models are more accurate and more beautiful.',
-    name: 'Raj Mohabeer',
-    role: 'Principal, RMP',
+    quote: "Our team used to spend days just building the site before we could design a single thing. Now it's there in minutes and we get to the fun part way sooner.",
+    name: 'Adam Bienenstock',
+    role: 'Founder, Bienenstock Natural Playgrounds',
+    photo: './assets/people/adam-bienenstock.webp',
   },
 };
 

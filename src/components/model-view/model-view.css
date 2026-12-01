@@ -1,0 +1,69 @@
+/* A 3D model fills its holder, and can be dragged to look around.
+   !important overrides OrbitControls' inline cursor: auto on the canvas. */
+.model-view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.model-view,
+.model-view canvas {
+  cursor: url('../../../assets/cursors/grab.svg') 13 13, grab !important;
+}
+
+.model-view:active,
+.model-view:active canvas {
+  cursor: url('../../../assets/cursors/grabbing.svg') 13 13, grabbing !important;
+}
+
+/* Labels pinned over the 3D model, above a leader down to the point they name. */
+.model-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  color: var(--muted-ink);
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 1.1vw, 1.05rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.model-label span {
+  padding: 0.15em 0.24em;
+  background: rgba(255, 255, 255, 0.74);
+}
+
+.model-label::after {
+  content: '';
+  width: 1.05px;
+  height: 2.5rem;
+  background: var(--cluster-line);
+}
+
+.model-view canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.model-view.is-loaded canvas,
+.model-view.is-loaded .model-label {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .model-view canvas,
+  .model-label {
+    transition: opacity 0.8s var(--motion-ease);
+  }
+}

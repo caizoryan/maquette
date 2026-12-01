@@ -1,232 +1,242 @@
-    .ds-page-section {
-      display: flex;
-      flex-direction: column;
-      gap: 2.5rem;
-      padding: 5rem 1.8%;
-    }
+/* Sections participate directly in .landing's 5-column subgrid. */
+.ds-page-section {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 2.5rem;
+  padding-block: var(--space-xl);
+}
 
-    .ds-page-section > .ds-section-header {
-      width: 78%;
-    }
+.ds-page-section > * {
+  grid-column: 2 / 5;
+  min-width: 0;
+}
 
-    /* Bars and bands run edge to edge. */
+.ds-page-section > .ds-section-header {
+  width: 78%;
+}
 
-    .ds-page-section--site-header,
-    .ds-page-section--site-footer,
-    .ds-page-section--statement,
-    .ds-page-section--footer-cta {
-      padding-right: 0;
-      padding-left: 0;
-    }
+/* Bars and bands run edge to edge across all 5 columns. */
+.ds-page-section--site-header,
+.ds-page-section--site-footer,
+.ds-page-section--statement,
+.ds-page-section--footer-cta {
+  padding-block: 0;
+}
 
-    .ds-page-section--site-header {
-      padding-top: 0;
-      padding-bottom: 1rem;
-    }
+.ds-page-section--site-header > *,
+.ds-page-section--site-footer > *,
+.ds-page-section--statement > *,
+.ds-page-section--footer-cta > * {
+  grid-column: 1 / -1;
+}
 
-    .ds-page-section--site-footer {
-      padding-top: 1rem;
-      padding-bottom: 0;
-    }
+.ds-page-section--footer-cta {
+  padding-block: var(--space-xl);
+}
 
-    .ds-site-bar {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      padding: 1.1rem 1.8%;
-    }
+.ds-page-section--footer-cta > .ds-band {
+  grid-column: 2 / 5;
+  padding: 4rem var(--pad-x) var(--space-l);
+  border: var(--border-width) solid var(--rule);
+}
 
-    .ds-legal {
-      color: var(--muted-ink);
-      font-size: 0.9rem;
-    }
+.ds-page-section--footer-cta .ds-heading {
+  font-size: var(--size-display);
+}
 
-    .ds-band {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1rem;
-      padding: 3.5rem clamp(1.25rem, 4.7vw, 2.4rem);
-    }
+.ds-site-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-m) var(--pad-x) var(--space-l);
+}
 
-    .ds-band .ds-text {
-      max-width: 62ch;
-    }
+.ds-legal {
+  color: var(--muted-ink);
+  font-size: var(--size-small);
+}
 
-    .ds-button-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 0.5rem;
-    }
+.ds-band {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-s);
+  padding: var(--space-l) var(--pad-x);
+}
 
-    /* Hero: the 3D model on the left, the paper panel on the right. */
+.ds-band .ds-text {
+  max-width: 40ch;
+}
 
-    .ds-page-section--hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
-      gap: 0;
-      padding-top: 0;
-      padding-bottom: 0;
-    }
+.ds-button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-s);
+}
 
-    .ds-hero-model {
-      min-height: 46rem;
-    }
+/* Hero: 3D model in columns 1-2, words in the column-3 vertical paper sheet.
+   Ends --strip above the bottom of the viewport so the green Statement band peeks in. */
+.ds-page-section--hero {
+  min-height: calc(100svh - var(--strip));
+  padding-block: 0;
+  row-gap: 0;
+}
 
-    .ds-hero-panel {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-      padding: 5rem clamp(1rem, 2vw, 2rem) 2rem;
-    }
+.ds-hero-card {
+  display: contents;
+}
 
-    .ds-hero-title {
-      max-width: none;
-      font-size: 2.6rem;
-      line-height: 1.12;
-      background: #fff;
-    }
+.ds-hero-model {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  position: relative;
+  min-height: 0;
+}
 
-    .ds-hero-mark {
-      padding: 0 0.12em;
-      color: var(--paper);
-      background: var(--surface-ink);
-      -webkit-box-decoration-break: clone;
-      box-decoration-break: clone;
-    }
+.ds-hero-panel {
+  grid-column: 3;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding: 5rem var(--pad-x) var(--space-m);
+}
 
-    .ds-hero-underline {
-      text-decoration: underline;
-      text-decoration-thickness: 0.09em;
-      text-underline-offset: 0.14em;
-    }
+.ds-hero-panel .ds-button-row {
+  margin-top: 0;
+}
 
-    .ds-hero-byline {
-      font-size: 1.15rem;
-      background: #fff;
-    }
+.ds-hero-title,
+.ds-hero-byline {
+  text-wrap: balance;
+}
 
-    /* The action sits on the left; its words orbit out over the model. */
-    .ds-hero-orbit {
-      flex: 1;
-      min-height: 22rem;
-    }
+.ds-hero-mark {
+  padding: 0 0.12em;
+  color: var(--paper);
+  background: var(--ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 
-    .ds-hero-action {
-      font-size: 1.15rem;
-      padding: 0.6rem 1.1rem;
-    }
+.ds-hero-underline {
+  text-decoration: underline;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.14em;
+}
 
-    /* Content sections */
+.ds-hero-orbit {
+  flex: 1;
+  min-height: 12rem;
+}
 
-    /* The body of each content section sits indented from the left, under its header,
-       and rides up over the header panel's foot. */
-    .ds-page-section--rhino > .ds-section-header,
-    .ds-page-section--coverage > .ds-section-header,
-    .ds-page-section--compared > .ds-section-header,
-    .ds-page-section--pricing > .ds-section-header {
-      padding-bottom: 7em;
-    }
+/* Editorial staggered layout on wide screens (>= 1100px). */
+@media (min-width: 1100px) {
+  .ds-page-section--api > :nth-child(even),
+  .ds-page-section--rhino > :nth-child(even),
+  .ds-page-section--coverage > :nth-child(even),
+  .ds-page-section--compared > :nth-child(even),
+  .ds-page-section--pricing > :nth-child(even) {
+    margin-left: 16%;
+  }
 
-    .ds-page-section--api > .ds-tabs,
-    .ds-page-section--rhino > .ds-placeholder,
-    .ds-page-section--coverage > .ds-placeholder,
-    .ds-page-section--compared > .ds-table-panel,
-    .ds-page-section--pricing > .ds-pricing-grid {
-      position: relative;
-      align-self: flex-end;
-      width: 83%;
-      margin-top: -7em;
-    }
+  .ds-page-section > .ds-quote-panel {
+    justify-self: end;
+    width: 72%;
+  }
 
-    /* The API's tabs sit below its header instead of riding up over it. */
-    .ds-page-section--api > .ds-tabs {
-      margin-top: 0;
-    }
+  .ds-page-section--rhino > .ds-section-header,
+  .ds-page-section--coverage > .ds-section-header,
+  .ds-page-section--compared > .ds-section-header,
+  .ds-page-section--pricing > .ds-section-header {
+    padding-bottom: 7rem;
+  }
 
-    .ds-quote-panel {
-      align-self: flex-end;
-      width: 72%;
-      padding: 2rem 2.25rem;
-    }
+  .ds-page-section--rhino > .ds-media,
+  .ds-page-section--coverage > .ds-media,
+  .ds-page-section--compared > .ds-comparison,
+  .ds-page-section--pricing > .ds-pricing-grid {
+    position: relative;
+    margin-top: -7rem;
+  }
+}
 
-    .ds-table-panel {
-      padding: 2rem 2rem 1.5rem;
-    }
+.ds-quote-panel {
+  padding: var(--space-l) var(--pad-x);
+}
 
-    .ds-pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(1rem, 3.4vw, 1.75rem);
-    }
+.ds-table-panel {
+  position: relative;
+  padding: var(--space-m) var(--pad-x);
+  overflow-x: auto;
+}
 
-    .ds-page-section .ds-placeholder[style*='aspect-ratio'] {
-      border: var(--border-width) solid var(--border-color);
-    }
+.ds-pricing-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-m);
+}
 
-    @media (max-width: 700px) {
-      .ds-page-section {
-        gap: 1.5rem;
-        padding: 3rem 3%;
-      }
+.ds-page-section .ds-placeholder[style*='aspect-ratio'] {
+  position: relative;
+  border: var(--border-width) solid var(--rule);
+}
 
-      .ds-page-section--site-header,
-      .ds-page-section--site-footer,
-      .ds-page-section--statement,
-      .ds-page-section--footer-cta {
-        padding-right: 0;
-        padding-left: 0;
-      }
+/* Phones (<= 700px) */
+@media (max-width: 700px) {
+  .ds-page-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    padding: var(--space-l) var(--pad-x);
+  }
 
-      .ds-page-section--site-header { padding-top: 0; }
-      .ds-page-section--site-footer { padding-bottom: 0; }
+  .ds-page-section--site-header,
+  .ds-page-section--site-footer,
+  .ds-page-section--statement {
+    padding: 0;
+  }
 
-      .ds-page-section--hero {
-        display: flex;
-        gap: 0;
-        padding: 0;
-      }
+  .ds-page-section--hero {
+    display: block;
+    min-height: 0;
+    padding: 0.75rem var(--pad-x) var(--space-s);
+  }
 
-      .ds-hero-model { min-height: 40vh; }
+  .ds-hero-card {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--strip) - 1.75rem);
+    border: var(--border-width) solid var(--ink);
+    background: var(--paper);
+    box-shadow: var(--shadow-panel);
+  }
 
-      .ds-hero-panel {
-        align-self: center;
-        width: 90%;
-        padding: 1.5rem;
-        background: var(--paper);
-				border: 2px solid var(--border-color);
-      }
+  .ds-hero-panel {
+    gap: var(--space-m);
+    padding: var(--space-l) var(--pad-x) 0;
+  }
 
-      .ds-hero-title { font-size: clamp(2rem, 8vw, 2.6rem); }
-      .ds-hero-orbit { min-height: 16rem; }
+  .ds-hero-model {
+    flex: 1;
+    min-height: 20rem;
+  }
 
-      .ds-page-section > .ds-section-header { width: 97%; }
+  .ds-page-section > .ds-section-header,
+  .ds-page-section > .ds-quote-panel {
+    width: auto;
+  }
 
-      .ds-page-section--api > .ds-tabs,
-      .ds-page-section--rhino > .ds-placeholder,
-      .ds-page-section--coverage > .ds-placeholder,
-      .ds-page-section--compared > .ds-table-panel,
-      .ds-page-section--pricing > .ds-pricing-grid {
-        width: 97%;
-      }
+  .ds-pricing-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-      .ds-quote-panel {
-        align-self: center;
-        width: 94%;
-        padding: 1.5rem;
-      }
-
-      .ds-pricing-grid { grid-template-columns: minmax(0, 1fr); }
-      .ds-table-panel { padding: 1rem; overflow-x: auto; }
-      .ds-comparison { min-width: 42rem; }
-
-      .ds-nav-bar { flex-wrap: wrap; gap: 1rem; }
-      .ds-nav-links { flex-wrap: wrap; gap: 0.75rem 1rem; }
-      .ds-tab--icon { gap: 0.4rem; padding: 0.45rem 0.6rem; font-size: 0.85rem; }
-      .ds-tab--icon .ds-layer-icon { width: 1.4rem; height: 1.4rem; }
-      .ds-layer-card { grid-template-columns: minmax(0, 1fr); }
-      .ds-layer-card-drawing { min-height: 16rem; }
-    }
+  .ds-table-panel {
+    padding: var(--space-m) var(--space-s);
+  }
+}

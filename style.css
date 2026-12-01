@@ -1,133 +1,154 @@
-    * {
-      box-sizing: border-box;
-    }
+/* Base. Text size sits on body, never html, so 1rem stays 16px. Only html is painted so body's
+   fixed background layers show through. */
+* {
+  box-sizing: border-box;
+}
 
-    canvas {
-        opacity: 1;
-    }
+html {
+  background: var(--paper);
+}
 
-    html,
-    body {
-      width: 100%;
-      min-width: 320px;
-      height: 100%;
-      margin: 0;
-      overflow-x: hidden;
-      overflow-y: auto;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--font-sans);
-    }
+html,
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: clip;
+}
 
-    body {
-      height: auto;
-      min-height: 100%;
-      overflow-y: visible;
-      isolation: isolate;
-    }
+body {
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--size-text);
+  line-height: 1.35;
+  cursor: url('./assets/cursors/arrow.svg') 2 2, default;
+}
 
-    button,
-    input {
-      font: inherit;
-    }
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+li,
+blockquote,
+pre,
+code,
+input[type='text'],
+input[type='email'],
+textarea {
+  cursor: url('./assets/cursors/text.svg') 11 13, text;
+}
 
-    /* The full window width, under the scrollbar too (body clips the overflow), as the
-       absolutely positioned layers were before. */
-    .landing {
-      position: relative;
-      width: 100vw;
-      overflow: visible;
-      background: var(--paper);
-      isolation: isolate;
-    }
+a,
+button,
+[role='button'],
+[role='tab'],
+input[type='range'],
+.ds-button,
+.ds-tab,
+.ds-toggle,
+.ds-text-link,
+.ds-video video,
+.ds-video-start,
+.ds-video-controls button,
+.ds-video-timeline {
+  cursor: url('./assets/cursors/pointer.svg') 9 2, pointer;
+}
 
-    /* Layering inside .landing, back to front: the page background (-3), things under the
-       model (-2), the three.js canvas (-1, three.css), then the page in normal flow. */
-    .page-background {
-      position: relative;
-      z-index: -3;
-      pointer-events: none;
-    }
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
 
-    .under-model {
-      position: relative;
-      z-index: -2;
-    }
+button,
+input {
+  font: inherit;
+}
 
-    .grid-panel,
-    .top-paper {
-      will-change: transform, opacity;
-    }
+/* Fixed drafting grid + 250px top white paper band with 2px ink rule. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 250px / 100% var(--border-width) no-repeat,
+    linear-gradient(var(--paper), var(--paper)) 0 0 / 100% 250px no-repeat,
+    linear-gradient(to right, var(--grid) 1px, transparent 1px) 0 0 / var(--grid-cell) var(--grid-cell),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px) 0 0 / var(--grid-cell) var(--grid-cell),
+    var(--paper);
+  pointer-events: none;
+}
 
-    .top-paper {
-      box-shadow: 2px 2px 0px 4px rgba(0, 0, 0, 0.05);
-    }
+/* Paper grain scan composited over everything in hard-light at 38%. */
+body::after {
+  content: '';
+  position: fixed;
+  top: 50%;
+  left: 0;
+  z-index: 10;
+  width: 100vw;
+  height: 160vh;
+  translate: 0 -50%;
+  background: url('./assets/paper.webp') center / cover;
+  opacity: 0.38;
+  mix-blend-mode: hard-light;
+  pointer-events: none;
+}
 
-    .grid-panel {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      opacity: 0;
-      transform: translate3d(-1.5rem, 1.25rem, 0) scale(1.035);
-      transform-origin: left top;
-      background-color: #fff;
-      background-image:
-        linear-gradient(to right, var(--grid-strong) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-strong) 1px, transparent 1px),
-        linear-gradient(to right, var(--grid) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-      background-size: 35px 35px;
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-    }
+/* Five-column page grid: margin, wide column, vertical paper sheet, overhang, margin.
+   .landing-main takes the single explicit row so .landing::before spans top to bottom. */
+.landing {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.8% minmax(0, 1.8fr) minmax(0, 1fr) var(--overhang) max(0px, calc(4.5% - var(--overhang)));
+  grid-template-rows: auto;
+}
 
-    .top-paper {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 250px;
-      opacity: 0;
-      transform: translate3d(0, -100%, 0);
-      background: #fff;
-      border-bottom: 2px solid var(--ink);
-      pointer-events: none;
-    }
+/* Continuous vertical paper sheet running down column 3 from top to bottom. */
+.landing::before {
+  content: '';
+  grid-column: 3;
+  grid-row: 1 / -1;
+  border-inline: var(--border-width) solid var(--ink);
+  background: var(--paper);
+  box-shadow: var(--shadow-panel);
+  pointer-events: none;
+}
 
-    .layout-slot {
-      position: relative;
-      pointer-events: none;
-    }
+.landing-main {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-content: start;
+}
 
-    /* The source texture is deliberately the final compositing layer. */
-    .texture-overlay {
-      position: fixed;
+.layout-slot {
+  display: contents;
+}
 
-      top: 50%;
-      left: 40%;
-      display: block;
-      width: 160vh;
-      height: 100vw;
-      max-width: none;
-      object-fit: cover;
-      opacity: 0.38;
-      transform: translate3d(-50%, -50%, 0) rotate(90deg);
-      transform-origin: center center;
-      mix-blend-mode: hard-light;
-      pointer-events: none;
-      user-select: none;
-    }
+@media (max-width: 700px) {
+  .landing,
+  .landing-main {
+    display: block;
+  }
 
+  .landing::before {
+    content: none;
+  }
+}
 
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 1ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 1ms !important;
-      }
-    }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

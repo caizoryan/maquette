@@ -1,25 +1,23 @@
-    .ds-panel {
-      box-shadow: var(--shadow-panel);
-    }
+.ds-panel {
+  box-shadow: var(--shadow-panel);
+}
 
-    .ds-panel--paper {
-      background: var(--surface-paper);
-    }
+.ds-panel--paper {
+  background: var(--paper);
+}
 
-    .ds-panel--green {
-      background: var(--surface-green);
-    }
+.ds-panel--green {
+  background: var(--green);
+}
 
-    .ds-panel--edges-all {
-      border: var(--border-width) solid var(--border-color);
-    }
+.ds-panel--edges-all {
+  border: var(--border-width) solid var(--rule);
+}
 
-    .ds-panel--edges-x {
-      border-right: var(--border-width) solid var(--ink);
-      border-left: var(--border-width) solid var(--ink);
-    }
+.ds-panel--edges-x {
+  border-inline: var(--border-width) solid var(--ink);
+}
 
-    .ds-panel--edges-y {
-      border-top: var(--border-width) solid var(--ink);
-      border-bottom: var(--border-width) solid var(--ink);
-    }
+.ds-panel--edges-y {
+  border-block: var(--border-width) solid var(--ink);
+}

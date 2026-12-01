@@ -1,34 +1,92 @@
-    :root {
-      --paper: #ffffff;
-      --ink: #5a4635;
-      --ink-deep: #3d2f23;
-      --muted-ink: #a38d72;
-      --grid: rgba(161, 181, 169, 0.42);
-      --grid-strong:  rgba(127, 132, 129, 0.04);
-      --rule: rgba(92, 72, 54, 0.76);
-      --green: #baff90;
-      --green-deep: #99d973;
-      --green-band-height: max(33vh, 21rem);
+/* Fonts: ABC Marfa and ABC Marfa Mono (Dinamo), ported from Modeletto. */
+@font-face {
+  font-family: 'ABC Marfa';
+  src: url('../../assets/fonts/ABCMarfa-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
 
-      --cluster-line: #a78d6f;
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+@font-face {
+  font-family: 'ABC Marfa';
+  src: url('../../assets/fonts/ABCMarfa-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
 
-      /* Surfaces */
-      --surface-paper: rgba(255, 255, 255, 0.97);
-      --surface-green: #D7FFD7;
-      --surface-ink: var(--ink);
-      --placeholder: #e4e2df;
-      --placeholder-ink: #8f8a84;
+@font-face {
+  font-family: 'ABC Marfa';
+  src: url('../../assets/fonts/ABCMarfa-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
 
-      /* Edges */
-      --border-width: 2px;
-      --border-color: var(--rule);
-      --shadow-panel: 2px 2px 0px 4px rgba(0, 0, 0, 0.05);
+@font-face {
+  font-family: 'ABC Marfa Mono';
+  src: url('../../assets/fonts/ABCMarfaMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
 
-      /* Type */
-      --font-sans: "OT Tonal Unlicensed Trial", "Arial Narrow", "Avenir Next Condensed", "Helvetica Neue", Arial, sans-serif;
-      --font-mono: 'PT Mono', monospace;
-      --font-typewriter: "Executive", var(--font-sans);
-      --font-label: Arial, Helvetica, sans-serif;
-    }
+@font-face {
+  font-family: 'ABC Marfa Mono';
+  src: url('../../assets/fonts/ABCMarfaMono-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  /* Colour */
+  --paper: #ffffff;
+  --ink: #5a4635;
+  --ink-deep: #3d2f23;
+  --rule: rgba(92, 72, 54, 0.76);
+  --green: #d7ffd7;
+  --green-deep: #99d973;
+  --muted-ink: #a38d72;
+  --lavender: #ddb3d2;
+  --placeholder: #e4e2df;
+  --placeholder-ink: #8f8a84;
+  --grid: rgba(161, 181, 169, 0.42);
+  --grid-strong: rgba(127, 132, 129, 0.04);
+  --hairline: rgba(92, 72, 54, 0.22);
+  --code-text: #f4eee6;
+  --cluster-line: #a78d6f;
+
+  /* Surfaces (aliases kept for design-system primitives) */
+  --surface-paper: var(--paper);
+  --surface-green: var(--green);
+  --surface-ink: var(--ink);
+
+  /* Type */
+  --font-sans: 'ABC Marfa', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'ABC Marfa Mono', ui-monospace, Menlo, monospace;
+  --font-code: var(--font-mono);
+  --font-typewriter: var(--font-sans);
+  --font-label: var(--font-sans);
+  --size-small: 1.25rem;
+  --size-text: 1.6rem;
+  --size-heading: 2.25rem;
+  --size-display: 3rem;
+
+  /* Space */
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 2rem;
+  --space-l: 3rem;
+  --space-xl: 6rem;
+  --pad-x: clamp(1rem, 2.5vw, 2rem);
+  --strip: 6.5rem;
+  --overhang: 2rem;
+
+  /* Edges & surfaces */
+  --border-width: 2px;
+  --border-color: var(--rule);
+  --shadow-panel: 2px 2px 0 4px rgba(0, 0, 0, 0.09);
+  --grid-cell: 40px;
+
+  /* Motion */
+  --motion-time: 0.6s;
+  --motion-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}

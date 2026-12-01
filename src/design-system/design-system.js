@@ -11,6 +11,7 @@ export { Monogram, Wordmark } from './primitives/wordmark.js';
 
 export { CodeGroup } from './composites/code-group.js';
 export { ComparisonTable } from './composites/comparison-table.js';
+export { CoverageMap } from './composites/coverage-map.js';
 export { FeatureCard } from './composites/feature-card.js';
 export { LayerCard } from './composites/layer-card.js';
 export { NavBar } from './composites/nav-bar.js';
@@ -20,3 +21,4 @@ export { SectionHeader } from './composites/section-header.js';
 export { Tabs } from './composites/tabs.js';
 export { Testimonial } from './composites/testimonial.js';
 export { ToolCard } from './composites/tool-card.js';
+export { Video } from './composites/video.js';

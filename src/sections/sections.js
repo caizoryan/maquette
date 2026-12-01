@@ -17,6 +17,7 @@ import {
   Button,
   Byline,
   ComparisonTable,
+  CoverageMap,
   Display,
   Heading,
   LayerCard,
@@ -30,6 +31,7 @@ import {
   Tabs,
   Testimonial,
   Text,
+  Video,
   Wordmark,
 } from '../design-system/design-system.js';
 
@@ -67,20 +69,23 @@ export const sections = [
     title: 'Hero',
     render: ({ scene = false } = {}) => {
       const content = [
-        Display({ text: titleLines(hero.title), tag: 'h1', className: 'ds-hero-title' }),
+        Display({ text: hero.title, tag: 'h1', className: 'ds-hero-title' }),
         Byline({ text: hero.text, className: 'ds-hero-byline' }),
-        Orbit({
-          words: hero.orbit,
-          center: Button({ ...hero.action, variant: 'primary', className: 'ds-hero-action' }),
-          className: 'ds-hero-orbit',
-        }),
+        dom(
+          'div.ds-button-row',
+          Button({ ...hero.action, variant: 'primary', className: 'ds-hero-action' }),
+        ),
       ];
-      // With the scene, the paper panel is the page's backdrop, so only its content is here.
+      // .ds-hero-card is display: contents on desktop (placing model & panel in the 5-column
+      // subgrid) and becomes a bordered paper card on phones (<= 700px).
       return section(
         'hero',
         { 'aria-label': 'Introduction' },
-        scene ? dom('div.ds-hero-model', { 'aria-hidden': 'true' }) : Placeholder({ label: '3D', className: 'ds-hero-model' }),
-        scene ? dom('div.ds-hero-panel', ...content) : Panel({ edges: 'x', className: 'ds-hero-panel', children: content }),
+        dom(
+          'div.ds-hero-card',
+          scene ? dom('div.ds-hero-panel', ...content) : Panel({ edges: 'x', className: 'ds-hero-panel', children: content }),
+          scene ? dom('div.ds-hero-model') : Placeholder({ label: '3D', className: 'ds-hero-model' }),
+        ),
       );
     },
   },
@@ -118,7 +123,12 @@ export const sections = [
       'rhino',
       { id: 'rhino' },
       SectionHeader(rhino),
-      Placeholder({ label: rhino.video, ratio: '16 / 9' }),
+      Video({
+        label: 'Tutorial: building a site model in Rhino, from outline to model',
+        ratio: '1928 / 1080',
+        src: 'https://customer-s3964182r1u6zcih.cloudflarestream.com/691ddf0689935f0ad0214edb1737289b/manifest/video.m3u8',
+        poster: 'https://customer-s3964182r1u6zcih.cloudflarestream.com/691ddf0689935f0ad0214edb1737289b/thumbnails/thumbnail.jpg?time=410s&height=1080',
+      }),
       quote(rhino.testimonial),
     ),
   },
@@ -129,7 +139,10 @@ export const sections = [
       'coverage',
       { id: 'coverage' },
       SectionHeader(coverage),
-      Placeholder({ label: coverage.map, ratio: '16 / 9' }),
+      CoverageMap({
+        label: 'Places with official data',
+        places: [{ name: 'Toronto', lon: -79.39, lat: 43.66 }],
+      }),
     ),
   },
   {
@@ -139,9 +152,9 @@ export const sections = [
       'compared',
       { id: 'compared' },
       SectionHeader(compared),
-      Panel({
-        className: 'ds-table-panel',
-        children: [ComparisonTable({ ...comparison, variant: 'sheet', labels: 'box', rules: 'grid' })],
+      ComparisonTable({
+        label: 'Maquette compared with Cityweft, Cadmapper and TopoExport',
+        ...comparison,
       }),
     ),
   },
