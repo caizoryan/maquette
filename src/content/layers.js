@@ -163,22 +163,42 @@ export const layers = [
   },
   {
     id: "barriers",
-    title: "Barriers and infrastructure",
-    description: "Fences, walls and bollards. Bridges, piers and towers.",
-    drawing: "fences, walls and a bridge",
+    title: "Barriers",
+    description: "Fences, walls and bollards.",
+    drawing: "fences, walls and bollards",
     docs: {
-      label: "Barriers and infrastructure in the docs",
+      label: "Barriers in the docs",
       href: "#docs-barriers"
     },
     request: {
       title: "POST /maquette/v1/builds",
       format: "JSON",
-      code: "{\n  \"outline\": { ... },\n  \"layers\": {\n    \"barriers\": true,\n    \"infrastructure\": true\n  }\n}"
+      code: "{\n  \"outline\": { ... },\n  \"layers\": {\n    \"barriers\": true\n  }\n}"
     },
     response: {
       title: "GET cdn.flatwriter.com/maquette/builds/{build}/{name}.city.json",
       format: "JSON",
       code: "{\n  \"type\": \"CityFurniture\",\n  \"attributes\": {\n    \"+sources\": [\n      {\n        \"source\": \"world-overture-barriers\",\n        \"record\": \"09f3eb4e-c77d-3e07-b229-4c36ccf2f09c\",\n        \"observed\": \"2026-09-23\"\n      }\n    ],\n    \"class\": \"fence\",\n    \"+fenceType\": \"metal\"\n  }\n}"
+    }
+  },
+  {
+    id: "infrastructure",
+    title: "Infrastructure",
+    description: "Bridges, piers and towers.",
+    drawing: "a bridge",
+    docs: {
+      label: "Infrastructure in the docs",
+      href: "#docs-infrastructure"
+    },
+    request: {
+      title: "POST /maquette/v1/builds",
+      format: "JSON",
+      code: "{\n  \"outline\": { ... },\n  \"layers\": {\n    \"infrastructure\": true\n  }\n}"
+    },
+    response: {
+      title: "GET cdn.flatwriter.com/maquette/builds/{build}/{name}.city.json",
+      format: "JSON",
+      code: "{\n  \"type\": \"OtherConstruction\",\n  \"attributes\": {\n    \"+sources\": [\n      {\n        \"source\": \"world-overture-infrastructure\",\n        \"record\": \"152470f3-1474-3ef4-b1b8-05f6d18ba3f4\",\n        \"observed\": \"2026-09-23\"\n      }\n    ],\n    \"class\": \"transit\",\n    \"+subclass\": \"parking\"\n  }\n}"
     }
   },
   {
@@ -199,6 +219,26 @@ export const layers = [
       title: "GET cdn.flatwriter.com/maquette/builds/{build}/{name}.city.json",
       format: "JSON",
       code: "{\n  \"appearance\": {\n    \"textures\": [\n      {\n        \"type\": \"JPG\",\n        \"image\": \"orthophoto_EPSG-2958_630419.52_4832936.80_630831.68_4833389.12.jpg\"\n      }\n    ]\n  }\n}"
+    }
+  },
+  {
+    id: "point_cloud",
+    title: "Point cloud",
+    description: "The lidar survey, as points.",
+    drawing: "a lidar point cloud",
+    docs: {
+      label: "Point cloud in the docs",
+      href: "#docs-point_cloud"
+    },
+    request: {
+      title: "POST /maquette/v1/builds",
+      format: "JSON",
+      code: "{\n  \"outline\": { ... },\n  \"layers\": {\n    \"point_cloud\": true\n  }\n}"
+    },
+    response: {
+      title: "GET /v1/builds/{id}",
+      format: "JSON",
+      code: "{\n  \"files\": {\n    \"laz\": {\n      \"href\": \"https://files.flatwriter.com/maquette/builds/2026-11-05-141203z-mqt_3f9c2e1a7b4d6085/maquette-2026-11-05-141203z-point-cloud.laz\",\n      \"type\": \"application/vnd.laszip\"\n    }\n  }\n}"
     }
   }
 ];

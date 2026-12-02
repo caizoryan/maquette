@@ -111,6 +111,7 @@ export const sections = [
       SectionHeader(api),
       Tabs({
         label: 'Layers',
+        infinite: true,
         items: layers.map((layer) => ({ label: layer.title, icon: LayerIcon({ layer: layer.id }), panel: LayerCard({ layer }) })),
       }),
       quote(api.testimonial),

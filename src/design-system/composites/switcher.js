@@ -1,7 +1,7 @@
 // Shared behaviour for Tabs and the code group's Request/Response toggle: one button per
 // panel, one panel shown. Panels stay stacked in the same grid cell, so the widest and
 // tallest one sets the size and switching never moves the page.
-export function bindSwitcher(buttons, panels, { pressedAttribute = 'aria-selected', selected = 0, arrows = false } = {}) {
+export function bindSwitcher(buttons, panels, { pressedAttribute = 'aria-selected', selected = 0, arrows = false, onSelect } = {}) {
   function select(index, focus = false) {
     buttons.forEach((button, i) => {
       button.setAttribute(pressedAttribute, String(i === index));
@@ -11,6 +11,7 @@ export function bindSwitcher(buttons, panels, { pressedAttribute = 'aria-selecte
       panel.toggleAttribute('data-inactive', i !== index);
       panel.inert = i !== index;
     });
+    onSelect?.(index);
     if (focus) buttons[index].focus();
   }
 

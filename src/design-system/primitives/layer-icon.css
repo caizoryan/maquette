@@ -9,8 +9,10 @@
 
     /* The site's greens, browns and pinks, lightest to darkest. */
     .ds-layer-icon .fill-green { fill: var(--green); }
+    .ds-layer-icon .fill-green-bright { fill: #baff90; }
     .ds-layer-icon .fill-green-deep { fill: var(--green-deep); }
     .ds-layer-icon .fill-green-dark { fill: #6fae4f; }
+    .ds-layer-icon .fill-water { fill: #8fdcff; }
 
     .ds-layer-icon .fill-pink-light { fill: #fbeff9; }
     .ds-layer-icon .fill-pink { fill: #f3d6ec; }

@@ -147,6 +147,21 @@
   min-height: 12rem;
 }
 
+.ds-page-section--api > .ds-tabs--infinite {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+.ds-tabs--infinite > .ds-tab-list {
+  grid-column: 1 / -1;
+}
+
+.ds-tabs--infinite > .ds-tab-panels {
+  grid-column: 2 / 5;
+  min-width: 0;
+}
+
 /* Editorial staggered layout on wide screens (>= 1100px). */
 @media (min-width: 1100px) {
   .ds-page-section--api > :nth-child(even),
@@ -154,6 +169,14 @@
   .ds-page-section--coverage > :nth-child(even),
   .ds-page-section--compared > :nth-child(even),
   .ds-page-section--pricing > :nth-child(even) {
+    margin-left: 16%;
+  }
+
+  .ds-page-section--api > .ds-tabs--infinite {
+    margin-left: 0;
+  }
+
+  .ds-page-section--api > .ds-tabs--infinite > .ds-tab-panels {
     margin-left: 16%;
   }
 

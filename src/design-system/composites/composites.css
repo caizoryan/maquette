@@ -61,6 +61,31 @@
   gap: var(--space-xs);
 }
 
+.ds-tabs--infinite .ds-tab-list {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+  user-select: none;
+}
+
+.ds-tabs--infinite .ds-tab-list::-webkit-scrollbar {
+  display: none;
+}
+
+.ds-tabs--infinite .ds-tab-list.is-dragging {
+  cursor: grabbing;
+}
+
+.ds-tabs--infinite .ds-tab {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
 .ds-tab,
 .ds-toggle {
   border: 1px solid var(--rule);
