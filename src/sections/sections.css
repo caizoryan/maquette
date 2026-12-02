@@ -49,7 +49,20 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-s);
-  padding: var(--space-m) var(--pad-x) var(--space-l);
+  padding: 1.25rem var(--pad-x);
+}
+
+.ds-site-bar .ds-monogram {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.ds-site-bar .ds-wordmark--sm {
+  font-size: 1.5rem;
+}
+
+.ds-site-bar .ds-nav-links {
+  font-size: 1.05rem;
 }
 
 .ds-legal {
@@ -180,6 +193,12 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-m);
+}
+
+@media (max-width: 960px) {
+  .ds-pricing-grid {
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  }
 }
 
 .ds-page-section .ds-placeholder[style*='aspect-ratio'] {

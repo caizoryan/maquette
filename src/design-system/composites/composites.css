@@ -259,6 +259,11 @@
   line-height: 1;
 }
 
+.ds-price-period {
+  color: var(--muted-ink);
+  font-size: var(--size-small);
+}
+
 .ds-checks {
   flex: 1;
   display: flex;
@@ -278,11 +283,15 @@
   gap: var(--space-xs);
 }
 
-.ds-check-mark {
+.ds-pricing-mark {
   flex: none;
-  width: 1rem;
-  font-family: var(--font-mono);
-  font-weight: 600;
+  width: 0.9em;
+  height: 1.35em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.085em;
+  stroke-linecap: square;
+  vector-effect: non-scaling-stroke;
 }
 
 /* Nav bar */
@@ -365,6 +374,10 @@
 
   .ds-toggle--mobile-model {
     display: inline-block;
+  }
+
+  .ds-toggle {
+    font-size: 0.95rem;
   }
 
   .ds-testimonial figcaption {

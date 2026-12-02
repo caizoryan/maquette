@@ -191,7 +191,6 @@ export const sections = [
       className: 'ds-site-bar',
       children: [
         NavBar({ label: 'Footer', links: footer.links }),
-        Text({ text: footer.legal, className: 'ds-legal' }),
       ],
     })),
   },

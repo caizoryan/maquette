@@ -292,7 +292,7 @@ export function ModelView({
   return { element, dispose };
 }
 
-class OutlinePass extends Pass {
+export class OutlinePass extends Pass {
   constructor(scene, camera) {
     super();
     this.normals = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });

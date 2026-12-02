@@ -56,11 +56,12 @@ function mountLayerViewer(tabs) {
     if (!host) return;
 
     // On desktop, if the mobile "Model" toggle was selected previously, switch back to Request.
-    if (!onPhone) {
-      const mobileBtn = panel.querySelector('.ds-toggle--mobile-model');
-      if (mobileBtn?.getAttribute('aria-pressed') === 'true') {
-        panel.querySelector('.ds-toggle:not(.ds-toggle--mobile-model)')?.click();
-      }
+    // On mobile, default to showing the 3D Model toggle when entering phone layout.
+    const mobileBtn = panel.querySelector('.ds-toggle--mobile-model');
+    if (!onPhone && mobileBtn?.getAttribute('aria-pressed') === 'true') {
+      panel.querySelector('.ds-toggle:not(.ds-toggle--mobile-model)')?.click();
+    } else if (onPhone && mobileBtn && activeKey?.endsWith(':desktop')) {
+      mobileBtn.click();
     }
 
     const key = `${layerId}:${onPhone ? 'phone' : 'desktop'}`;
