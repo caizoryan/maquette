@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="is-loading">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,9 +11,16 @@
     <link rel="stylesheet" href="./src/components/model-view/model-view.css">
     <link rel="stylesheet" href="./src/sections/sections.css">
     <link rel="stylesheet" href="./src/components/page-sections/page-sections.css">
+    <link rel="stylesheet" href="./src/components/loading-screen/loading-screen.css">
   </head>
   <body>
+    <div class="loading-screen" aria-hidden="true">
+      <svg class="loading-screen-mark" viewBox="16 25 213 213">
+        <path class="loading-screen-outline" d="M28.2107 178.173V160.905L49.6001 148.879V87.6788L81.1001 70.85L93.2501 78.05V46.1L122.718 29.9L152.65 46.1V90.65L194.5 114.05V146.45L216.869 159.442V178.173L122.718 232.475L28.2107 178.173Z"/>
+      </svg>
+    </div>
     <main class="landing" id="landing" aria-label="Maquette landing page"></main>
+    <script type="module" src="./src/components/loading-screen/loading-screen.js"></script>
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>

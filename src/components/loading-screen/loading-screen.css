@@ -1,0 +1,38 @@
+/* Loading screen: the monogram's outline draws itself, then the screen lifts away while the
+   landing scales up into place. The markup is in index.html so it paints before any module loads;
+   loading-screen.js runs the animations and removes the screen. */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  will-change: transform;
+}
+
+.loading-screen-mark {
+  width: 4.5rem;
+  height: 4.5rem;
+  overflow: visible;
+}
+
+.loading-screen-outline {
+  fill: none;
+  stroke: var(--ink, #5a4635);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  /* Hidden until JS sets the dash to the path length. */
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+html.is-loading {
+  overflow: hidden;
+}
+
+html.is-loading .landing {
+  opacity: 0;
+  transform: scale(0.9);
+}

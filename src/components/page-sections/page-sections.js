@@ -91,6 +91,60 @@ function mountLayerViewer(tabs) {
   };
 }
 
+// Scroll reveal: blocks fade up as they enter view; blocks entering together stagger in page order.
+// Headers and bands reveal their lines one by one inside a panel that is already there;
+// the pricing grid reveals card by card.
+const REVEAL_STAGGER_MS = 90;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function revealTargets(section) {
+  return [...section.children].flatMap((block) => {
+    if (block.matches('.ds-section-header, .ds-band, .ds-hero-card')) {
+      return [...(block.querySelector('.ds-hero-panel') ?? block).children];
+    }
+    if (block.matches('.ds-pricing-grid')) return [...block.children];
+    return [block];
+  });
+}
+
+function mountReveal(section) {
+  if (reducedMotion.matches || !('IntersectionObserver' in window)) return null;
+  const targets = revealTargets(section);
+  targets.forEach((target) => target.setAttribute('data-reveal', ''));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries
+      .filter((entry) => entry.isIntersecting)
+      .map((entry) => entry.target)
+      .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+      .forEach((target, index) => {
+        observer.unobserve(target);
+        target.style.setProperty('--reveal-delay', `${index * REVEAL_STAGGER_MS}ms`);
+        target.setAttribute('data-reveal', 'in');
+        // Drop the transform once settled, so nothing is left in a transformed containing block.
+        target.addEventListener('transitionend', function settle(event) {
+          if (event.target !== target || event.propertyName !== 'opacity') return;
+          target.removeEventListener('transitionend', settle);
+          target.removeAttribute('data-reveal');
+          target.style.removeProperty('--reveal-delay');
+        });
+      });
+  }, { rootMargin: '0px 0px -8% 0px' });
+
+  // Behind the loading screen, wait until it starts lifting so the first stagger is seen.
+  const start = () => targets.forEach((target) => observer.observe(target));
+  if (document.documentElement.classList.contains('is-loading')) {
+    document.addEventListener('loading-screen:exit', start, { once: true });
+  } else {
+    start();
+  }
+  return () => {
+    document.removeEventListener('loading-screen:exit', start);
+    observer.disconnect();
+    targets.forEach((target) => target.removeAttribute('data-reveal'));
+  };
+}
+
 export const pageSections = sections
   .filter(({ id }) => !LEFT_OUT.has(id))
   .map(({ id, render }, index) => ({
@@ -102,6 +156,9 @@ export const pageSections = sections
       slot.appendChild(element);
 
       const disposers = [];
+
+      const stopReveal = mountReveal(element);
+      if (stopReveal) disposers.push(stopReveal);
 
       if (id === 'hero') {
         const modelSlot = element.querySelector('.ds-hero-model');

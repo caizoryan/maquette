@@ -65,6 +65,24 @@
   font-size: 1.05rem;
 }
 
+.ds-page-section--site-footer .ds-site-bar {
+  padding: 2.25rem var(--pad-x);
+}
+
+.ds-page-section--site-footer .ds-monogram {
+  width: 2rem;
+  height: 2rem;
+}
+
+.ds-page-section--site-footer .ds-wordmark--sm {
+  font-size: var(--size-heading);
+}
+
+.ds-page-section--site-footer .ds-nav-links {
+  font-size: var(--size-small);
+  gap: var(--space-l);
+}
+
 .ds-legal {
   color: var(--muted-ink);
   font-size: var(--size-small);
@@ -272,6 +290,29 @@
   .ds-page-section > .ds-section-header,
   .ds-page-section > .ds-quote-panel {
     width: auto;
+  }
+
+  /* No parent grid here, so the subgrid would turn into side-by-side implicit columns:
+     stack the tab strip over the card, and let the strip run to the screen edges. */
+  .ds-page-section--statement .ds-band > .ds-wordmark {
+    align-self: center;
+    text-align: center;
+  }
+
+  .ds-page-section--site-footer .ds-nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+  }
+
+  .ds-page-section--api > .ds-tabs--infinite {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ds-page-section--api > .ds-tabs--infinite > .ds-tab-list {
+    margin-inline: calc(-1 * var(--pad-x));
+    padding-inline: var(--pad-x);
   }
 
   .ds-pricing-grid {
